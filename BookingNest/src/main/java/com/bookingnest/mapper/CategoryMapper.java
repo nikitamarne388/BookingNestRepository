@@ -53,3 +53,4 @@ public interface CategoryMapper {
 
     List<AdminCategoryResponse> toAdminResponseList(List<Category> categories);
 }
+
