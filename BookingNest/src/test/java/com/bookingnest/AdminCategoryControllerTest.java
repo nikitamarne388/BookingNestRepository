@@ -69,7 +69,7 @@ public class AdminCategoryControllerTest {
         response.setActive(true);
         return response;
     }
-    
+
     @Test
     @DisplayName("POST : valid request returns 200 and the created category")
     void createCategory_ValidRequest_returnsCreatedCategory() throws Exception {
