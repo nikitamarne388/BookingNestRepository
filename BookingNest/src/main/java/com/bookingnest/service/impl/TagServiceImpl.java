@@ -16,8 +16,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 import java.util.Set;
 
 @Service
@@ -74,7 +72,7 @@ public class TagServiceImpl implements TagService {
 
         Tag tag = tagMapper.toEntity(request);
         tag.setSlug(slug);
-        tag.setName(request.getName());
+        tag.setName(request.getName().trim());
         return tagMapper.toAdminResponse(tagRepository.save(tag));
     }
 
@@ -83,7 +81,7 @@ public class TagServiceImpl implements TagService {
 
         Tag tag = tagRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Tag id not found in the database"));
 
-        if(tagRepository.existsByNameAndIdNot(request.getName(), id)) {
+        if(tagRepository.existsByIgnoreCaseNameAndIdNot(request.getName(), id)) {
             throw new DuplicateResourceException("Tag already exists with name : " + request.getName());
         }
 
@@ -93,7 +91,7 @@ public class TagServiceImpl implements TagService {
             throw new DuplicateResourceException("Tag with slug : " + slug + " already exists");
         }
 
-        tag.setName(request.getName());
+        tag.setName(request.getName().trim());
         tag.setSlug(slug);
 
         return tagMapper.toAdminResponse(tagRepository.save(tag));

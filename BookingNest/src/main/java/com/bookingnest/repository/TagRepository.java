@@ -7,14 +7,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Repository
 public interface TagRepository extends JpaRepository<Tag, Long> {
 
 
     /** Update : is the name already taken and does not belong to the same id (case-insensitive) */
-    Boolean existsByNameAndIdNot(String name, Long id);
+    Boolean existsByIgnoreCaseNameAndIdNot(String name, Long id);
 
     /** Update : is the slug already taken and does not belong to the same id (case-insensitive) */
     Boolean existsBySlugAndIdNot(String slug, Long id);
